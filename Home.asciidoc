@@ -1,0 +1,13 @@
+Welcome to the Geth wiki!
+geth中miner.start()返回为null
+原因及解决方案
+出现此问题的原因在于geth版本更新之后，–dev模式下新增了一个参数项：
+
+--dev               Ephemeral proof-of-authority network with a pre-funded developer account, mining enabled
+--dev.period value  Block period to use in developer mode (0 = mine only if transaction pending) (default: 0)
+
+我们先看一下上面的两个参数，–dev是我们常用的参数，之前版本中我们只用使用–dev然后执行miner.start()就可以挖矿，但是在后面的版本中，当我们会发现只有发送交易了才会挖一个块。
+
+引起此问题的原因就是新增了–dev.period value配置项。此配置默认值为0，也就是说只有有pending中的交易才会挖矿。
+
+明白了这个参数的含义之后，解决问题就很简答了，之前的–dev参数依旧使用，然后再在后面添加–dev.period 1，注意，参数值为1，不是默认的0。
